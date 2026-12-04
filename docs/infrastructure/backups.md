@@ -31,6 +31,7 @@ While documenting the lab, I discovered **there were no backups at all**. I had 
 | **Authentik** database (added 2026-10-30) | `pg_dump -Fc` while it runs, then `pg_restore --list` to prove the dump is readable | My single sign-on sits in front of several apps. Losing it means rebuilding every login flow and passkey. A dump is consistent; a copied Postgres folder is not. |
 | Authentik `.env`, `compose.yml`, `data`, `certs`, `custom-templates` | Copied into a root-only staging folder | `.env` holds the secret key. Without it, a restored database can't decrypt its own stored secrets. |
 | **A small website** (added 2026-11-10) | Its visit-counter database as a consistent SQLite snapshot + integrity check, plus the site files and config | Small, but rebuilding it by hand would take an evening. First written on 2026-11-07 and never installed; it only really started with Backrest. |
+| **Gitea** (added 2026-12-03) | Its SQLite database as a consistent snapshot + integrity check, plus `app.ini` and the compose file, then the whole `data/` folder (repos, LFS, avatars) with the live database files and logs excluded. Tag `gitea`. **For now this runs only in the old 03:30 script**, so it still needs a Backrest plan before the cutover. | My private repos. `app.ini` holds the secret key, so a restored database without it can't decrypt 2FA secrets or tokens. See [Gitea](../services/gitea.md). |
 
 ## How it works
 

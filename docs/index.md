@@ -95,6 +95,7 @@ Full write-ups with architecture, security decisions, troubleshooting and lesson
 | [Karakeep](services/karakeep.md) | ShineoriServer | 🟢 | Self-hosted bookmark and read-it-later manager |
 | [Memos](services/memos.md) | ShineoriServer | 🟢 | Lightweight notes timeline, with expiring share links for single memos |
 | [Excalidraw](services/excalidraw.md) | ShineoriServer | 🟢 | Whiteboard with live collaboration, fully self-hosted (no Firebase) |
+| [Gitea](services/gitea.md) | ShiNAS | 🟢 | My own private Git server with a GitHub-style web UI (LAN + Tailscale only, sign-in required) |
 | [Gmail Cleaner](services/gmail-cleaner.md) | ShineoriServer | 🟡 | Bulk Gmail cleanup (my fork: protected senders, previews, undo, Access gate) |
 | [NextExplorer](services/nextexplorer.md) | ShineoriServer | ⏸️ | Web file explorer across the laptop and the NAS (LAN only) |
 | [MailFlow](services/mailflow.md) | ShineoriServer | 🟢 | Unified webmail for all my accounts, audited and hardened (LAN only) |

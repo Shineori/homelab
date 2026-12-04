@@ -68,6 +68,7 @@ nav:
           - "Karakeep": services/karakeep.md
           - "Memos": services/memos.md
           - "Excalidraw": services/excalidraw.md
+          - "Gitea": services/gitea.md
           - "Gmail Cleaner": services/gmail-cleaner.md
           - "NextExplorer": services/nextexplorer.md
           - "MailFlow": services/mailflow.md

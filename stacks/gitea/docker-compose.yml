@@ -1,0 +1,22 @@
+# Gitea on ShiNAS: private Git server, LAN + Tailscale only.
+# Rootless image, runs as my own user, no Linux capabilities.
+# config/app.ini holds Gitea's secret keys (chmod 600); never commit it.
+services:
+  gitea:
+    image: docker.gitea.com/gitea:28.4.0-rootless
+    container_name: gitea
+    restart: unless-stopped
+    user: "<UID>:<GID>"   # output of `id`
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    volumes:
+      - ./data:/var/lib/gitea         # repos, LFS, avatars, SQLite database
+      - ./config:/etc/gitea           # app.ini
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "<LAN_IP>:3030:3000"          # web UI (3000-3010 taken on this host)
+      - "<TAILSCALE_IP>:3030:3000"
+      - "<LAN_IP>:2222:2222"          # Gitea's built-in SSH server for git
+      - "<TAILSCALE_IP>:2222:2222"
