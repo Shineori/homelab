@@ -15,7 +15,7 @@ Upstream: [go-gitea/gitea](https://github.com/go-gitea/gitea)
 
 ## Why I run it
 
-I wanted a place for my code and configs that doesn't depend on a third party, with the same push, pull and web UI flow I already use on GitHub. GitHub stays where my public work lives. Gitea is for private repos and for anything I'd rather keep at home.
+I wanted a place for my code and configs that doesn't depend on a third party, with the same push, pull and web UI flow I already use on GitHub. GitHub stays the home of all my repos, public and private. Gitea keeps a private mirror of every one of them, so if my GitHub account ever disappears, all my code is still at home. It's also where anything I'd rather never put online can live.
 
 It's also a hands-on way to learn how a Git forge works under the hood: SSH key auth, a web app that lives in one config file, and how to back up a live database safely.
 
@@ -28,6 +28,7 @@ flowchart LR
     pc([Windows PC]) -- "git over SSH<br/>port 2222, key only" --> g[Gitea<br/>rootless container<br/>ShiNAS]
     pc -- "web UI, port 3030<br/>sign-in required" --> g
     ts([Laptop / phone<br/>over Tailscale]) --> g
+    gh([GitHub<br/>home of my repos]) -- "pull mirror every 8h<br/>read-only token" --> g
     g --> d[(data/<br/>repos, LFS, avatars,<br/>SQLite database)]
     g --> c[(config/app.ini<br/>mode 600)]
     b([Nightly backup]) -- "SQLite online backup<br/>+ integrity check" --> d
@@ -48,6 +49,8 @@ flowchart LR
 | SQLite, not Postgres | One user, small database, and `free -h` showed the NAS already using swap. A second database container wasn't worth the RAM, and SQLite is easy to snapshot |
 | Host port `3030` for the web UI | Ports `3000` to `3010` were already taken by another app |
 | Gitea's built-in SSH server on `2222` | The host's own SSH stays on `22`, key-only, and is only for me. The `git` user in clone URLs belongs to Gitea, not to Linux |
+| GitHub stays home, Gitea mirrors (added 2026-12-06) | Recruiters and my LinkedIn point at GitHub, and my docs site and secret scan run on GitHub Actions. Gitea pulls a private copy of every repo every 8 hours, so the NAS never has to face the internet |
+| Not public through Cloudflare | I looked at exposing Gitea through my tunnel to share projects. It would put a login page on the internet and extra load on a RAM-tight NAS, for something GitHub already does well |
 
 ## Security decisions
 
@@ -68,6 +71,10 @@ flowchart LR
 | `app.ini` is mode `600` | It holds Gitea's secret keys and tokens |
 | SSH keys only for git | Only the `.pub` half of my key went into Gitea |
 | Admin username isn't `admin` | One less thing for a guesser to get for free |
+| 2FA (TOTP) on the admin account (added 2026-12-06) | A stolen password alone isn't enough to log in. The code lives in my password manager, and the one-time recovery code is kept outside it, in case the vault itself is down |
+| Mirrors use a fine-grained GitHub token with Contents read-only | Gitea can read my repos to sync them, and nothing else. It can't push, delete or touch settings. Gitea stores it encrypted with its `SECRET_KEY` |
+| A separate, short-lived Gitea API token for the mirror script | It only existed for one run and was deleted afterwards |
+| The mirror script reads tokens with `Read-Host -AsSecureString` | They never show on screen, never land in PowerShell history, and the script file holds no secrets |
 
 ## Setup notes
 
@@ -119,6 +126,12 @@ flowchart LR
    ```
    `ssh -T shineogit` greets me by username, then `git clone shineogit:<user>/<repo>.git` works like GitHub.
 6. **Backups.** I added Gitea to the NAS's nightly backup script (see [Backups](../infrastructure/backups.md)): a live SQLite snapshot with an integrity check, plus `app.ini` and the compose file, staged and backed up with the tag `gitea` together with `data/` (the live database files and logs are excluded). I checked the edit with `bash -n`, **read the diff before installing it**, kept a `.bak` copy and ran it once by hand: `gitea db snapshot: integrity ok`, then `== backup OK`.
+7. **2FA.** In Gitea: **Settings → Security → Two-Factor Authentication → Enroll**. I pasted the secret key into the **Authenticator key (TOTP)** field of Gitea's item in my password manager, entered the 6-digit code to verify, saved the recovery code somewhere outside the vault, then logged out and back in to test it. Git over SSH isn't affected, because 2FA only guards the web login.
+8. **Mirrors of my GitHub repos.**
+   - On GitHub I made a fine-grained token: all repositories, **Contents: Read-only**, the longest expiry offered. It's saved in my password manager with its expiry date, because the mirrors stop syncing when it expires.
+   - I mirrored one small repo by hand first (**+ → New Migration → GitHub**, with **This repository will be a mirror** and **Make repository private** ticked) to see every screen.
+   - For the rest I made a temporary Gitea API token (**Settings → Applications**, `repository` read + write) and ran [`scripts/gitea-mirror.ps1`](https://github.com/shineori/homelab/blob/main/scripts/gitea-mirror.ps1), which calls `POST /api/v1/repos/migrate` once per repo. Every repo came back `OK`, so all of my GitHub repos now have a private mirror. Then I deleted the temporary token.
+   - New GitHub repos aren't mirrored on their own: I add the name to the script and run it again. Repos that already exist come back as `409 Conflict` and are skipped.
 
 ## Troubleshooting log
 
@@ -136,12 +149,14 @@ flowchart LR
 
 ## What I'd harden next
 
-- [ ] Turn on 2FA (TOTP) for the admin account, now that the secret key is real
+- [x] Turn on 2FA (TOTP) for the admin account, now that the secret key is real (done 2026-12-06)
 - [ ] Do a restore drill: restore the `gitea` snapshot into a scratch folder, start a throwaway Gitea on another port and check that the repos and the login work
 - [ ] Add Gitea to [Backrest](../infrastructure/backrest.md) (a plan plus a hook in `shinas-hooks.sh`) before the old 03:30 script is retired, so it doesn't quietly drop out of the backups
 - [ ] Use `ssh-agent` on Windows so I don't type my key passphrase on every push
 - [ ] An Uptime Kuma monitor and a Homepage tile
-- [ ] Pull mirrors of my GitHub repos as an extra copy
+- [x] Pull mirrors of my GitHub repos as an extra copy (done 2026-12-06, all repos)
+- [ ] A reminder a week before the GitHub mirror token expires, so the mirrors don't quietly stop syncing
+- [ ] Have the mirror script read my repo list from the GitHub API, so new repos get mirrored without editing the script
 - [ ] If I ever want it reachable from outside: a Cloudflare Tunnel hostname plus Cloudflare Access for the web UI only, with git over SSH staying on Tailscale
 
 ## What I learned
@@ -153,3 +168,7 @@ flowchart LR
 - SQLite can be backed up while the app is running, with its online-backup API plus `PRAGMA integrity_check` on the copy. It's the same method my Vaultwarden backup uses.
 - `bash -n` only checks syntax. Reading the `diff` before installing is what caught a line that would have deleted my repos.
 - "Diverged" means both sides have commits the other one lacks, and `git pull --rebase` replays mine on top.
+- A **migration** copies a repo once, while a **mirror** keeps pulling changes on a schedule. A mirror is the right fit for a backup, because GitHub stays the one place I make changes.
+- **Fine-grained tokens** let me give a tool exactly one permission (read my code) instead of my whole account. Least privilege applies to tokens too.
+- Anything I can click in Gitea's web UI, I can also do with its **REST API**. One PowerShell loop did 17 migrations in a few seconds.
+- `Read-Host -AsSecureString` keeps secrets out of the screen and the shell history. I also learned I didn't need an **Administrator** PowerShell for a script that only talks to a web API.
