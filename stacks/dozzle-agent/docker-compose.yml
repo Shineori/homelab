@@ -2,7 +2,7 @@
 # Bound to the LAN IP only. certs/ holds a private pair shared with the hub; never commit it.
 services:
   dozzle-agent:
-    image: amir20/dozzle:v11.4.1
+    image: amir20/dozzle:v11.6.3
     container_name: dozzle-agent
     command: agent
     restart: unless-stopped

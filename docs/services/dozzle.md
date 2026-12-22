@@ -59,7 +59,7 @@ I tested the certificate decision: a throwaway hub using the built-in certificat
 
 1. Generate the shared pair on the hub, in `certs/`:
    ```bash
-   docker run --rm --user 1000:100 -v "$PWD/certs":/out amir20/dozzle:v11.4.1 \
+   docker run --rm --user 1000:100 -v "$PWD/certs":/out amir20/dozzle:v11.6.3 \
      generate-certs --cert-out /out/dozzle_cert.pem --key-out /out/dozzle_key.pem
    chmod 600 certs/*.pem
    ```
@@ -68,7 +68,7 @@ I tested the certificate decision: a throwaway hub using the built-in certificat
 4. Set the `group_add` value on each host to the group that owns its Docker socket: `stat -c %g /var/run/docker.sock`. It's different on my two servers.
 5. Create the login, without `-t` so the prompt can't end up in the file:
    ```bash
-   read -rs pw; printf '%s' "$pw" | docker run -i --rm amir20/dozzle:v11.4.1 generate myuser > data/users.yml; unset pw
+   read -rs pw; printf '%s' "$pw" | docker run -i --rm amir20/dozzle:v11.6.3 generate myuser > data/users.yml; unset pw
    ```
    Then add `DOZZLE_AUTH_PROVIDER: simple` and recreate the container.
 
