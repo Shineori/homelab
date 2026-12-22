@@ -3,7 +3,7 @@
 # config/app.ini holds Gitea's secret keys (chmod 600); never commit it.
 services:
   gitea:
-    image: docker.gitea.com/gitea:28.4.0-rootless
+    image: docker.gitea.com/gitea:28.5.0-rootless
     container_name: gitea
     restart: unless-stopped
     user: "<UID>:<GID>"   # output of `id`
