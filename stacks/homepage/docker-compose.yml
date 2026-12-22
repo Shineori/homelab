@@ -33,7 +33,7 @@ services:
 
   # CPU / RAM / temps / disk for this laptop, API only (no web UI)
   glances:
-    image: nicolargo/glances:4.5.8-full
+    image: nicolargo/glances:4.5.10-full
     container_name: glances
     restart: unless-stopped
     pid: host
