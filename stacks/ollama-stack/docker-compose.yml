@@ -89,7 +89,7 @@ services:
   #   CSS lives in ./searxng-nginx/custom/google.css (edit + refresh, no restart)
   # ─────────────────────────────────────────────
   searxng-nginx:
-    image: nginx:1.30.6-alpine
+    image: nginx:1.30.9-alpine
     container_name: searxng-nginx
     restart: unless-stopped
     ports:
