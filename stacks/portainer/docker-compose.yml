@@ -3,7 +3,7 @@
 # .env holds AGENT_SECRET (shared with the agent on ShiNAS); never commit it.
 services:
   portainer:
-    image: portainer/portainer-ce:2.45.4
+    image: portainer/portainer-ce:2.45.6
     container_name: portainer
     restart: unless-stopped
     ports:
