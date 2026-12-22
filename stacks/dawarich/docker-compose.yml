@@ -42,7 +42,7 @@ services:
     # command: postgres -c config_file=/etc/postgresql/postgresql.conf # Use custom config, uncomment if you want to use a custom config
 
   dawarich_app:
-    image: freikin/dawarich:1.21.0
+    image: freikin/dawarich:1.25.0
     container_name: dawarich_app
     volumes:
       - dawarich_public:/var/app/public
