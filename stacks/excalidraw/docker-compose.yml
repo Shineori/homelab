@@ -27,7 +27,7 @@ services:
       retries: 3
 
   excalidraw-room:
-    image: ghcr.io/kitsteam/excalidraw-room:v0.2.5@sha256:b5937cea45a528052d078176a39aee97554fc796ee3d5b2b4d05e24c31642594
+    image: ghcr.io/kitsteam/excalidraw-room:v0.2.9@sha256:6ee52e3426a7bf6ceefaffb496f316f4d64ae60c362ba8d5e0e044273c1804f9
     container_name: excalidraw-room
     restart: unless-stopped
     environment:
@@ -37,7 +37,7 @@ services:
       - no-new-privileges:true
 
   excalidraw-storage:
-    image: ghcr.io/kitsteam/excalidraw-storage-backend:v0.2.5@sha256:fe407bb2db42fe40bca08ad974c64fa59674d5bafa6bdf65d21963609076257f
+    image: ghcr.io/kitsteam/excalidraw-storage-backend:v0.3.0@sha256:d072464042d95d07b4ddb233688a3e474ac66e9757cad010ec4cfe3b801f06ac
     container_name: excalidraw-storage
     restart: unless-stopped
     environment:
