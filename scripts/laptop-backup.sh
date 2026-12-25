@@ -36,11 +36,6 @@ docker exec addy-db sh -c 'exec mariadb-dump --single-transaction --routines -u 
 tail -n 1 "$STAGE/addy.sql" | grep -q 'Dump completed'
 log "addy dump: $(du -h "$STAGE/addy.sql" | cut -f1), complete"
 
-# 2b) Docmost: consistent PostgreSQL dump while it keeps running, then sanity-check it
-docker exec docmost-db pg_dump -U docmost -Fc docmost > "$STAGE/docmost.dump"
-docker exec -i docmost-db pg_restore --list < "$STAGE/docmost.dump" > /dev/null
-log "docmost dump: $(du -h "$STAGE/docmost.dump" | cut -f1), readable"
-
 # 3) Pause the SQLite apps, back everything up, start them again (EXIT trap guarantees the restart)
 docker stop "${PAUSE[@]}" > /dev/null
 log "paused: ${PAUSE[*]}"
@@ -55,7 +50,6 @@ restic backup --host shineoriserver --tag apps \
   "$DOCKER/sites" \
   "$DOCKER/dozzle" \
   "$DOCKER/memos" \
-  "$DOCKER/docmost" --exclude "$DOCKER/docmost/data/postgres" --exclude "$DOCKER/docmost/data/redis" \
   "$DOCKER/omada/omada-data/autobackup"
 restart_apps
 log "restarted: ${PAUSE[*]}"
