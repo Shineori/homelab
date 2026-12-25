@@ -6,7 +6,7 @@
 |---|---|
 | **Host** | ShineoriServer |
 | **Category** | Apps |
-| **Status** | 🟢 running |
+| **Status** | ⏸️ on demand (started only when I need it) |
 | **Exposed?** | LAN only, HTTPS on port `8445` bound to the laptop's LAN IP. Plain HTTP isn't published. Not on any tunnel. |
 | **Version** | MailFlow `4.5.1`, Postgres `16.15`, Redis `7.4.12`, all pinned by tag and digest |
 
