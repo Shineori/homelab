@@ -8,7 +8,7 @@
 | **Category** | Security & identity |
 | **Status** | 🟢 running |
 | **Exposed?** | Cloudflare Tunnel (no open ports). `/admin` sits behind Cloudflare Access and Authentik |
-| **Version** | 1.37.3 (pinned) |
+| **Version** | 1.37.5 (pinned) |
 
 Compose file: [`stacks/vaultwarden/`](https://github.com/shineori/homelab/tree/main/stacks/vaultwarden)
 

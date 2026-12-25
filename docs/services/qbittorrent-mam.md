@@ -8,7 +8,7 @@
 | **Category** | Media |
 | **Status** | ⏸️ on demand (started only when I need it) |
 | **Exposed?** | Web UI LAN only (not published through the tunnel) |
-| **Version** | `5.2.4_v2.0.15-ls479` (pinned) |
+| **Version** | `5.3.1_v2.1.3-ls495` (pinned) |
 
 Compose file: [`stacks/qbittorrent-mam/`](https://github.com/shineori/homelab/tree/main/stacks/qbittorrent-mam)
 

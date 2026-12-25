@@ -67,12 +67,12 @@ Full write-ups with architecture, security decisions, troubleshooting and lesson
 | [Tailscale](services/tailscale.md) | ShiNAS, ShineoriServer | 🟢 | Private remote access to admin and personal apps, plus friend file sharing, nothing public |
 | [Proton exit node](services/proton-exit.md) | ShineoriServer | 🟢 | Tailscale exit node that leaves through ProtonVPN, so I get tailnet access and VPN privacy at once |
 | [Omada Controller](services/omada-controller.md) | ShineoriServer | 🟢 | Manages TP-Link Omada network gear |
-| [Homepage](services/homepage.md) | ShineoriServer + ShiNAS agent | 🟢 | Command center dashboard: every service, live container status, both machines' stats |
+| [Homepage](services/homepage.md) | ShineoriServer + ShiNAS agent | ⚫ | Command center dashboard: every service, live container status, both machines' stats |
 | [Homarr](services/homarr.md) | ShineoriServer | ⚫ | Dashboard / home screen for every service |
 | [Diun](services/diun.md) | ShiNAS + ShineoriServer | 🟢 | Watches every container image and pings Discord when a new stable version ships |
 | [Uptime Kuma](services/uptime-kuma.md) | ShineoriServer | 🟢 | Uptime monitoring and alerts for every service |
 | [Dozzle](services/dozzle.md) | ShineoriServer + ShiNAS agent | 🟢 | Live container logs from both servers on one page, logs only (behind Cloudflare Access and Authentik) |
-| [Portainer](services/portainer.md) | ShineoriServer + ShiNAS agent | 🟢 | Manage containers on both servers from one web UI (LAN + Tailscale only, agent locked with a shared secret) |
+| [Portainer](services/portainer.md) | ShineoriServer + ShiNAS agent | ⚫ | Manage containers on both servers from one web UI (LAN + Tailscale only, agent locked with a shared secret) |
 
 ### Media
 
@@ -99,8 +99,8 @@ Full write-ups with architecture, security decisions, troubleshooting and lesson
 | [Gmail Cleaner](services/gmail-cleaner.md) | ShineoriServer | 🟡 | Bulk Gmail cleanup (my fork: protected senders, previews, undo, Access gate) |
 | [NextExplorer](services/nextexplorer.md) | ShineoriServer | ⏸️ | Web file explorer across the laptop and the NAS (LAN only) |
 | [MailFlow](services/mailflow.md) | ShineoriServer | 🟢 | Unified webmail for all my accounts, audited and hardened (LAN only) |
-| [Docmost](services/docmost.md) | ShineoriServer | 🟢 | Self-hosted wiki with real-time editing (Notion/Confluence-style), invite-only |
-| [Monica](services/monica.md) | ShineoriServer | 🟢 | Personal CRM: birthdays, notes and reminders about the people in my life |
+| [Docmost](services/docmost.md) | ShineoriServer | ⚫ | Self-hosted wiki with real-time editing (Notion/Confluence-style), invite-only |
+| [Monica](services/monica.md) | ShineoriServer | ⚫ | Personal CRM: birthdays, notes and reminders about the people in my life |
 | [Playnite](services/playnite.md) | Windows PC | 🟢 | One game library for store launchers and emulators |
 
 ### Game servers

@@ -18,7 +18,7 @@ x-hardening: &hardening
 services:
   frontend:
     <<: *hardening
-    image: ghcr.io/maathimself/mailflow-frontend:4.3.0@sha256:9c4d84479aa0f11b7cc071d1e392357c067634806092e50e873c85990e95a4b0
+    image: ghcr.io/maathimself/mailflow-frontend:4.5.1@sha256:bda596d18aabb510a3e88d82871e5b709914666c2ee5347e58e2169f2c9ba1c1
     container_name: mailflow-frontend
     # nginx's master process starts as root, opens the key, then drops to the nginx user.
     cap_add:
@@ -50,7 +50,7 @@ services:
 
   backend:
     <<: *hardening
-    image: ghcr.io/maathimself/mailflow-backend:4.3.0@sha256:de6148fa1eff7c126b60a54133e8e939ac136f7888b7df72a8c620ee5d7d8e79
+    image: ghcr.io/maathimself/mailflow-backend:4.5.1@sha256:1376df954db75ccd127d6937c24c1bf7f4183fc4e141f75b66e22c9bd2dc1998
     container_name: mailflow-backend
     # Room for a send in flight to finish on a restart (the backend waits up to 25 s).
     stop_grace_period: 30s
@@ -92,7 +92,7 @@ services:
 
   postgres:
     <<: *hardening
-    image: postgres:16.16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+    image: postgres:16.15-alpine@sha256:0cefaabd882e42bcb2a2f3dc56d3ce4770560ba62fd7f197f1a2e008fd5731ab
     container_name: mailflow-postgres
     user: "70:70"
     mem_limit: 2g

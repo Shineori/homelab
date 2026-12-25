@@ -8,7 +8,7 @@
 | **Category** | Networking & monitoring |
 | **Status** | 🟢 running |
 | **Exposed?** | No. Outbound only (container registries and a Discord webhook) |
-| **Version** | 4.33.1 (pinned) |
+| **Version** | 4.34.0 (pinned) |
 
 Compose file: [`stacks/diun/`](https://github.com/shineori/homelab/tree/main/stacks/diun)
 
@@ -65,7 +65,7 @@ Databases (Postgres, PostGIS, Redis/Valkey) stay **locked to their major version
 
 | Setting | Why |
 |---|---|
-| `WATCHREPO: true` + `NOTIFYON: new` | Pinned tags never change, so Diun has to look for **new tags** in each repository instead of watching the current one |
+| `WATCHMODE: all` (called `WATCHREPO: true` before 4.34) + `NOTIFYON: new` | Pinned tags never change, so Diun has to look for **new tags** in each repository instead of watching the current one |
 | Include `^v?\d+\.\d+\.\d+` | Only real version numbers, which skips the dozens of variant tags database images publish |
 | Exclude `rc / beta / alpha / dev / nightly / pre` | Stable releases only |
 | `FIRSTCHECKNOTIF: false` | The first scan quietly records what exists, instead of announcing every historical version |

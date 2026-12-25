@@ -9,7 +9,7 @@
 | **Status** | 🟢 running |
 | **Exposed?** | Cloudflare Tunnel (no open ports), app login |
 | **Port** | 13379 |
-| **Version** | 2.37.1 (pinned) |
+| **Version** | 2.39.0 (pinned) |
 
 Compose file: [`stacks/audiobookshelf/`](https://github.com/shineori/homelab/tree/main/stacks/audiobookshelf)
 

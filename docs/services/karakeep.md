@@ -47,7 +47,7 @@ flowchart LR
 | **Local AI only** | Tagging and summaries run on my own Ollama, so the pages I save never leave my lab |
 | **Secrets in a git-ignored `.env`** | `NEXTAUTH_SECRET` and `MEILI_MASTER_KEY`. The repo only has a blanked `.env.example`. |
 | **`NEXTAUTH_URL` = the Tailscale HTTPS address** | The login system builds its links and redirects from this address |
-| **Pinned versions** | The app at `0.34.0`, Meilisearch `v1.41.0` (the version Karakeep recommends), and `karakeep-chrome` by digest |
+| **Pinned versions** | The app at `0.35.0`, Meilisearch `v1.59.0`, and `karakeep-chrome` by digest |
 
 ## Setup notes
 

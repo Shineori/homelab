@@ -8,7 +8,7 @@
 | **Category** | Infrastructure |
 | **Status** | 🟢 running |
 | **Exposed?** | Through the tunnel behind Cloudflare Access and Authentik, plus LAN and Tailscale on port `8091`. The agent listens on port `7007`, bound to the NAS's LAN IP, and is never published. |
-| **Version** | Dozzle `v11.4.1`, pinned by tag on both servers |
+| **Version** | Dozzle `v11.6.3`, pinned by tag on both servers |
 
 Compose files: [`stacks/dozzle/`](https://github.com/shineori/homelab/tree/main/stacks/dozzle) and [`stacks/dozzle-agent/`](https://github.com/shineori/homelab/tree/main/stacks/dozzle-agent)
 Upstream: [amir20/dozzle](https://github.com/amir20/dozzle)

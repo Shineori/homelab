@@ -8,7 +8,7 @@
 | **Category** | Apps |
 | **Status** | 🟢 running |
 | **Exposed?** | LAN and Tailscale only. Web UI on port `3030`, git over SSH on port `2222`. Never published through Cloudflare. |
-| **Version** | Gitea `28.4.0` (official rootless image), pinned by tag |
+| **Version** | Gitea `28.5.0` (official rootless image), pinned by tag |
 
 Compose file: [`stacks/gitea/`](https://github.com/shineori/homelab/tree/main/stacks/gitea)
 Upstream: [go-gitea/gitea](https://github.com/go-gitea/gitea)

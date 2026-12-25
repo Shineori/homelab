@@ -44,7 +44,7 @@ One container and one folder is about as simple as a self-hosted app gets, which
 | **`MEMOS_INSTANCE_URL` set to the public address** | Since 0.30, Memos runs in private mode without it, and share links are built from this address. If it pointed at the LAN address, links would be useless outside my network. |
 | **First account = admin, created right away** | The first person to sign up becomes the admin, so I created my account before telling anyone the address |
 | **SQLite, no extra database container** | It's a single-user notes app. Fewer containers means fewer things to patch and back up. |
-| **Pinned version** | `neosmemo/memos:0.31.0` instead of `:stable`, so updates only happen when I choose (same as the rest of the lab) |
+| **Pinned version** | `neosmemo/memos:26.11.3` instead of `:stable`, so updates only happen when I choose (same as the rest of the lab) |
 
 ## Setup notes
 

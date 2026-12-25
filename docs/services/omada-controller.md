@@ -8,7 +8,7 @@
 | **Category** | Networking & monitoring |
 | **Status** | 🟢 running full time |
 | **Exposed?** | LAN and Tailscale only, with a real HTTPS certificate on a private DNS name |
-| **Version** | 6.3.0.111 (`mbentley/omada-controller`, pinned) |
+| **Version** | 6.3.0.112 (`mbentley/omada-controller`, pinned) |
 
 Compose file: [`stacks/omada-controller/`](https://github.com/shineori/homelab/tree/main/stacks/omada-controller)
 

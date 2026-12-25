@@ -1,6 +1,6 @@
 services:
   memos:
-    image: neosmemo/memos:0.31.0   # pinned, update by hand like your other stacks
+    image: neosmemo/memos:26.11.3   # pinned, update by hand like your other stacks
     container_name: memos
     restart: unless-stopped
     ports:

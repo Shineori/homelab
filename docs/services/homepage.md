@@ -6,13 +6,15 @@
 |---|---|
 | **Host** | ShineoriServer (dashboard) + a small agent stack on ShiNAS |
 | **Category** | Networking & monitoring |
-| **Status** | 🟢 running <!-- 🟡 in progress / 🔵 planned / ⚫ retired --> |
+| **Status** | ⚫ retired (December 2026) |
 | **Exposed?** | LAN only |
 | **Port** | 3020 (dashboard), 61208 (Glances API on each machine), 2376 (NAS docker proxy) |
 
 Compose files: [`stacks/homepage/`](https://github.com/shineori/homelab/tree/main/stacks/homepage) (dashboard, with its YAML config) and [`stacks/homepage-agent/`](https://github.com/shineori/homelab/tree/main/stacks/homepage-agent) (NAS agent)
 
 > 🔁 **Replaced [Homarr](homarr.md)** on 2026-10-28. Homepage is configured with plain YAML files instead of a web editor, so the whole dashboard lives in this repo.
+
+> ⚫ **Retired in December 2026.** I no longer run Homepage. This page stays up as a record of how it was set up and what I learned.
 
 ## Why I run it
 

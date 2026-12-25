@@ -2,7 +2,7 @@
 # Bound to the LAN IP only. .env holds AGENT_SECRET (same value as the server); never commit it.
 services:
   portainer-agent:
-    image: portainer/agent:2.45.6
+    image: portainer/agent:2.45.4
     container_name: portainer-agent
     restart: unless-stopped
     ports:

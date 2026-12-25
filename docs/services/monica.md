@@ -6,11 +6,13 @@
 |---|---|
 | **Host** | ShineoriServer |
 | **Category** | Apps |
-| **Status** | 🟢 running <!-- 🟡 in progress / 🔵 planned / ⚫ retired --> |
+| **Status** | ⚫ retired (November 2026) |
 | **Exposed?** | Public through the NAS's [Cloudflare Tunnel](cloudflared.md), login required |
 | **Port** | 3012 |
 
 Compose file: [`stacks/monica/`](https://github.com/shineori/homelab/tree/main/stacks/monica)
+
+> ⚫ **Retired in November 2026.** I no longer run Monica. This page stays up as a record of how it was set up and what I learned.
 
 ## Why I run it
 

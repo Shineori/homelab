@@ -8,7 +8,7 @@
 | **Category** | Security & identity |
 | **Status** | 🟢 running |
 | **Exposed?** | Cloudflare Tunnel (no open ports) |
-| **Version** | 2026.8.3 (pinned) |
+| **Version** | 2026.8.5 (pinned) |
 
 Compose file: [`stacks/authentik/`](https://github.com/shineori/homelab/tree/main/stacks/authentik)
 

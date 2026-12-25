@@ -8,7 +8,7 @@
 | **Category** | Security & identity |
 | **Status** | 🟢 running |
 | **Exposed?** | Port 25 open to the internet (inbound mail). Web UI only through the Cloudflare Tunnel, behind **Cloudflare Access + Authentik** since 2026-10-30 (the API path skips the gate for the browser extension and app). |
-| **Version** | 1.7.3 (pinned) |
+| **Version** | 1.7.4 (pinned) |
 
 Compose file: [`stacks/addy/`](https://github.com/shineori/homelab/tree/main/stacks/addy)
 

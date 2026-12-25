@@ -6,12 +6,14 @@
 |---|---|
 | **Host** | ShineoriServer (server + UI) + ShiNAS (agent) |
 | **Category** | Infrastructure |
-| **Status** | 🟢 running |
+| **Status** | ⚫ retired (November 2026) |
 | **Exposed?** | LAN and Tailscale only, HTTPS on port `9443`. The agent listens on port `9001`, bound to the NAS's LAN IP. Never published through Cloudflare. |
 | **Version** | Portainer CE `2.45.4` (LTS) and agent `2.45.4`, pinned by tag |
 
 Compose files: [`stacks/portainer/`](https://github.com/shineori/homelab/tree/main/stacks/portainer) and [`stacks/portainer-agent/`](https://github.com/shineori/homelab/tree/main/stacks/portainer-agent)
 Upstream: [portainer/portainer](https://github.com/portainer/portainer)
+
+> ⚫ **Retired in November 2026.** I no longer run Portainer. This page stays up as a record of how it was set up and what I learned.
 
 ## Why I run it
 

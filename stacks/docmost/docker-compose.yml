@@ -1,7 +1,7 @@
 # Docmost: self-hosted wiki/docs (Notion/Confluence alternative)
 services:
   docmost:
-    image: docmost/docmost:0.98.1
+    image: docmost/docmost:0.98.0
     container_name: docmost
     depends_on: [db, redis]
     environment:

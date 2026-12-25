@@ -6,12 +6,14 @@
 |---|---|
 | **Host** | ShineoriServer |
 | **Category** | Apps |
-| **Status** | 🟢 running |
+| **Status** | ⚫ retired (November 2026) |
 | **Exposed?** | Through the tunnel on my homelab domain, plus LAN and Tailscale on port `3015` |
-| **Version** | Docmost `0.96.0` (pinned by tag), Postgres `18`, Redis `8` |
+| **Version** | Docmost `0.98.0` (last version I ran), Postgres `18`, Redis `8` |
 
 Compose file: [`stacks/docmost/`](https://github.com/shineori/homelab/tree/main/stacks/docmost)
 Upstream: [docmost/docmost](https://github.com/docmost/docmost)
+
+> ⚫ **Retired in November 2026.** I no longer run Docmost. This page stays up as a record of how it was set up and what I learned.
 
 ## Why I run it
 

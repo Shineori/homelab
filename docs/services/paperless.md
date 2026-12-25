@@ -8,7 +8,7 @@
 | **Category** | Apps |
 | **Status** | 🟢 running |
 | **Exposed?** | LAN only (not published through the tunnel) |
-| **Version** | 3.3.4 (pinned) |
+| **Version** | 3.6.2 (pinned) |
 
 Compose file: [`stacks/paperless/`](https://github.com/shineori/homelab/tree/main/stacks/paperless)
 

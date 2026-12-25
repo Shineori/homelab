@@ -8,7 +8,7 @@
 | **Category** | Apps |
 | **Status** | 🟢 running <!-- 🟡 in progress / 🔵 planned / ⚫ retired --> |
 | **Exposed?** | Cloudflare Tunnel (no open ports). The website sits behind Cloudflare Access; `/api` stays reachable and needs an API key |
-| **Version** | 1.21.0 (pinned) |
+| **Version** | 1.25.0 (pinned) |
 | **Login** | Authentik SSO (OIDC), plus local password login |
 
 Compose file: [`stacks/dawarich/`](https://github.com/shineori/homelab/tree/main/stacks/dawarich)

@@ -8,7 +8,7 @@
 | **Category** | Media |
 | **Status** | 🟢 running |
 | **Exposed?** | Tailscale and LAN only since 2026-11-04, app login. No public route |
-| **Version** | `12.1ubu2604-ls51` (LinuxServer.io image, pinned) |
+| **Version** | `version-12.4ubu2604` (LinuxServer.io image, pinned) |
 
 Compose file: [`stacks/jellyfin/`](https://github.com/shineori/homelab/tree/main/stacks/jellyfin)
 

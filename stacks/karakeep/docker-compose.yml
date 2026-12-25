@@ -25,7 +25,7 @@ services:
       - --window-size=1440,900
 
   meilisearch:
-    image: getmeili/meilisearch:v1.41.0
+    image: getmeili/meilisearch:v1.59.0
     restart: unless-stopped
     env_file:
       - .env

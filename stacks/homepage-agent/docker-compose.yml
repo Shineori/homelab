@@ -16,7 +16,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
 
   glances:
-    image: nicolargo/glances:4.5.10-full
+    image: nicolargo/glances:4.5.8-full
     container_name: glances
     restart: unless-stopped
     pid: host
