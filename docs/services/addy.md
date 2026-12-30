@@ -59,7 +59,7 @@ flowchart LR
 | Decision | Why |
 |---|---|
 | **Registration off, one admin account** | It's a personal service. Nobody else can sign up and send mail through my server. |
-| **Web UI bound to the LAN IP, published only through the tunnel** | Port 8025 is never opened on the router. Only port 25 is, because mail servers have to reach it directly. |
+| **Web UI bound to the LAN IP, published only through the tunnel** | Port 8025 is never opened on the router. For addy.io, only port 25 is, because mail servers have to reach it directly. |
 | **Cloudflare Access in front of the web UI, with Authentik as the only login method** | addy has no built-in single sign-on (only its own password, 2FA and security keys), so I put the same gate I use for my NAS admin panel in front of it: strangers never even see addy's login page. Instant auth skips the provider picker, and the policy allows only my own account. I left Cloudflare's one-time email PIN off, so the only way in is my Authentik passkey. |
 | **A separate Access app for `/api` with a Bypass policy** | The browser extension and phone app talk to the API with addy API tokens and can't complete a browser login. Every API call still needs a valid token, so skipping the gate there doesn't open anything. The more specific path wins, so every other page stays gated. |
 | **Mail never touches the gate** | Incoming mail arrives on port 25, not through the website, so Access can't block delivery |

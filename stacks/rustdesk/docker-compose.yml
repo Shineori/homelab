@@ -1,0 +1,22 @@
+# RustDesk Server OSS on ShineoriServer: self-hosted replacement for TeamViewer's servers.
+# Host networking: 21115/tcp, 21116/tcp+udp, 21117/tcp. 21118 and 21119 (web client) are not forwarded by the router.
+# data/ holds the private key (id_ed25519); never commit it.
+services:
+  hbbs:                 # ID server: matches devices by ID
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: hbbs
+    command: hbbs -r <redacted-domain> -k _   # -k _ = clients must have the server's public key
+    volumes:
+      - ./data:/root
+    network_mode: host
+    depends_on:
+      - hbbr
+    restart: unless-stopped
+  hbbr:                 # relay: used when a direct connection fails
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: hbbr
+    command: hbbr -k _
+    volumes:
+      - ./data:/root
+    network_mode: host
+    restart: unless-stopped

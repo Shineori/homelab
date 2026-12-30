@@ -73,6 +73,7 @@ Full write-ups with architecture, security decisions, troubleshooting and lesson
 | [Uptime Kuma](services/uptime-kuma.md) | ShineoriServer | 🟢 | Uptime monitoring and alerts for every service |
 | [Dozzle](services/dozzle.md) | ShineoriServer + ShiNAS agent | 🟢 | Live container logs from both servers on one page, logs only (behind Cloudflare Access and Authentik) |
 | [Portainer](services/portainer.md) | ShineoriServer + ShiNAS agent | ⚫ | Manage containers on both servers from one web UI (LAN + Tailscale only, agent locked with a shared secret) |
+| [RustDesk](services/rustdesk.md) | ShineoriServer | 🟡 | Self-hosted remote desktop server that replaces TeamViewer for helping friends and reaching my PC (key required, only the needed ports open) |
 
 ### Media
 
