@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| **Host** | ShineoriServer (server stack), ShiNAS and Windows PC (agents) |
+| **Host** | ShineoriServer (server stack and agent), ShiNAS and Windows PC (agents) |
 | **Category** | Security & identity |
 | **Status** | 🟢 running <!-- 🟡 in progress / 🔵 planned / ⚫ retired --> |
 | **Exposed?** | LAN and Tailscale only. No public route, on purpose |
@@ -12,7 +12,7 @@
 
 Stack notes: [`stacks/wazuh/`](https://github.com/shineori/homelab/tree/main/stacks/wazuh)
 
-> 🧭 **Where this is at (2026-11-16):** the server stack is up, all three default passwords are changed, two agents (the NAS and my Windows PC) are enrolled and active, and my existing [auditd](security-monitoring.md) events from the NAS arrive as Wazuh alerts. I then attacked my own NAS from a Kali VM, hunted the alerts, and wrote a custom detection rule mapped to MITRE ATT&CK. Full write-up: [Wazuh detection validation](wazuh-detection-validation.md). Optional next: Suricata network IDS, which the port scan proved I need. I only claim a skill here once the matching step is actually done.
+> 🧭 **Where this is at (2027-01-01):** the server stack is up, all three default passwords are changed, three agents (the NAS, my Windows PC and ShineoriServer) are enrolled and active, and my existing [auditd](security-monitoring.md) events from the NAS arrive as Wazuh alerts. I then attacked my own NAS from a Kali VM, hunted the alerts, and wrote a custom detection rule mapped to MITRE ATT&CK. Full write-up: [Wazuh detection validation](wazuh-detection-validation.md). The port scan showed I needed a network IDS, so [Suricata](suricata.md) now feeds into Wazuh too. I only claim a skill here once the matching step is actually done.
 
 ## Why I run it
 
@@ -35,6 +35,7 @@ flowchart LR
     nas[Agent on ShiNAS] -- logs, port 1514 --> m
     nas -. enrolls once, port 1515 .-> m
     pc[Agent on Windows PC] -- logs, port 1514 --> m
+    srv[Agent on ShineoriServer] -- logs, port 1514 --> m
     me([Me, on the LAN or Tailscale]) --> d
 ```
 
@@ -106,6 +107,7 @@ My audit rules are locked (`-e 2`), so the goal was to change nothing on the aud
 
 - [x] Confirm the NAS agent shows as active (done 2026-11-16)
 - [x] Add the Windows PC as a second agent (done 2026-11-16, I set this one up on my own)
+- [x] Add ShineoriServer as a third agent (confirmed active 2027-01-01)
 - [x] Feed my existing [auditd](security-monitoring.md) log into Wazuh, so those kernel-level events get rules and history too (done 2026-11-16)
 - [ ] Decide what to do about `priv_esc` noise: it alerts on every `sudo`, including my own routine admin work
 - [ ] Move the passwords out of the compose file into a `.env` file or Docker secrets
